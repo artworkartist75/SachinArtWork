@@ -239,8 +239,6 @@ const ArtworkDetail = () => {
             border: "1px solid",
             borderColor: isDark ? "#333" : "divider",
             borderRadius: 2,
-            // backgroundColor: isDark ? "#111" : "#fff",
-            // color: isDark ? "#fff" : "#111",
           }}
         >
           <Typography sx={{ fontWeight: 600}}>
