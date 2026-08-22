@@ -14,16 +14,15 @@ import { useTheme as useAppTheme } from "../ThemeContext";
 
 function ArtServices() {
   const icons = ["✏️", "🎨", "🖥️", "💡"];
-  const { data: artworkData, isLoading:artLoading } = useGetArtwork();
   const { theme } = useAppTheme();
+  const navigate = useNavigate();
+  const { data: artworkData, isLoading: artLoading } = useGetArtwork();
 
   const isDark = theme === "dark";
-  
-  if(artLoading) return <Loader/>
 
-  const artwork = mapFeaturedArtworks(artworkData);
+  if (artLoading) return <Loader />;
 
-  const navigate = useNavigate();
+  const artwork = mapFeaturedArtworks(artworkData ?? []);
 
   const handleViewArtwork = (slug: string) => {
     navigate(`/work/${slug}`);
