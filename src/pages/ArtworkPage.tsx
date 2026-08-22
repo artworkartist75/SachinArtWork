@@ -10,12 +10,11 @@ import {
   Paper,
 } from "@mui/material";
 
-
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 // import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Zoom } from "swiper/modules";
+import { Pagination, Zoom } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -26,6 +25,7 @@ import { useGetArtworkBySlug } from "../hooks/useArtwork";
 import Loader from "../layouts/Loader";
 import { mapFeaturedArtwork } from "../types/featured.data";
 import { useTheme as useAppTheme } from "../ThemeContext";
+import { yellow } from "@mui/material/colors";
 
 const ArtworkDetail = () => {
   const { theme } = useAppTheme();
@@ -69,7 +69,7 @@ const ArtworkDetail = () => {
         }}
       >
         <Swiper
-          modules={[Navigation, Pagination, Zoom]}
+          modules={[Pagination, Zoom]}
           navigation={images.length > 1}
           pagination={{ clickable: true }}
           zoom
@@ -239,22 +239,25 @@ const ArtworkDetail = () => {
             border: "1px solid",
             borderColor: isDark ? "#333" : "divider",
             borderRadius: 2,
-            backgroundColor: isDark ? "#111" : "#fff",
-            color: isDark ? "#fff" : "#111",
+            // backgroundColor: isDark ? "#111" : "#fff",
+            // color: isDark ? "#fff" : "#111",
           }}
         >
-          <Typography sx={{ fontWeight: 600 }}>
+          <Typography sx={{ fontWeight: 600}}>
             Write a review
           </Typography>
 
-          <Rating sx={{ mt: 1 }} />
+          <Rating sx={{ mt: 1, color:yellow }} />
 
           <TextField
             fullWidth
             multiline
             minRows={4}
             placeholder="Share your thoughts about this artwork..."
-            sx={{ mt: 2 }}
+            sx={{ 
+                mt: 2, 
+                backgroundColor: "#fff",
+            }}
           />
 
           <Button
