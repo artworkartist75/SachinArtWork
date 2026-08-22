@@ -10,6 +10,7 @@ import SEO from "../services/SEO";
 import { websiteJsonLdWorkPage } from "../services/JSON-LD";
 import Loader from "../layouts/Loader";
 import { useTheme as useAppTheme } from "../ThemeContext";
+ import { useNavigate } from "react-router-dom";
 
 function ArtServices() {
   const icons = ["✏️", "🎨", "🖥️", "💡"];
@@ -21,6 +22,12 @@ function ArtServices() {
   if(artLoading) return <Loader/>
 
   const artwork = mapFeaturedArtworks(artworkData);
+
+  const navigate = useNavigate();
+
+  const handleViewArtwork = (slug: string) => {
+    navigate(`/work/${slug}`);
+  };
 
   return (
     <>
@@ -105,6 +112,7 @@ function ArtServices() {
               }}
             >
               <Card
+                onClick={() => handleViewArtwork(work.slug)}
                 sx={{
                   background: isDark ? "linear-gradient(145deg, #111, #1a1a1a)" : "linear-gradient(145deg, #fff, #f0f0f0)",
                   border: "1px solid #262626",
@@ -130,6 +138,7 @@ function ArtServices() {
                       md: 3,
                     },
                   }}
+
                 >
                   {/* Image */}
                   <Box

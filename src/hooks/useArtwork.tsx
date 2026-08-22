@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getArtworkData, getFeaturedArtwork } from "../apiCalls/artworkDataApi";
+import { getArtworkBySlug, getArtworkData, getFeaturedArtwork } from "../apiCalls/artworkDataApi";
 
 
 export const useGetArtwork = ( ) => {
@@ -15,5 +15,13 @@ export const useFeatureArtwork = ( ) => {
         queryKey: ["featuredArtwork"],
         queryFn: () => getFeaturedArtwork(),
         // enabled: !!artistId,
+    });
+}
+
+export const useGetArtworkBySlug = (slug: string) => {
+    return useQuery({
+        queryKey: ["artworkBySlug", slug],
+        queryFn: () => getArtworkBySlug(slug),
+        enabled: !!slug,
     });
 }
