@@ -11,7 +11,7 @@ export const useArtClassRegister = () => {
       toast.success("Registration submitted successfully! We will contact you soon.");
       navigate("/art-class/registration-success");
     },
-    onError: (error: any) => {
+    onError: () => {
       toast.error("Something went wrong try after sometime !");
     }
   });
