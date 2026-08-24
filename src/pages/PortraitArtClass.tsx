@@ -241,7 +241,7 @@ const PortraitArtClassesForm = () => {
   return (
     <Box
       sx={{
-        py: { xs: 3, sm: 5, md: 7 },
+        py: { xs: 7, sm: 5, md: 7 },
         minHeight: "100vh",
       }}
     >
