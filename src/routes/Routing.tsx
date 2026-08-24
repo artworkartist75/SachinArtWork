@@ -4,6 +4,8 @@ import Works from '../pages/Works';
 import About from '../pages/About';
 import Contact from '../pages/Contact';
 import ArtworkPage from '../pages/ArtworkPage';
+import PortraitArtClassesForm from '../pages/PortraitArtClass';
+import RegistrationSuccess from '../layouts/RegistrationSuccess';
 
 function Routing() {
   return (
@@ -13,6 +15,8 @@ function Routing() {
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/work/:slug" element={<ArtworkPage />} />
+      <Route path="/portrait-art-classes" element={<PortraitArtClassesForm />} />
+      <Route path="/art-class/registration-success" element={<RegistrationSuccess/>}/>
     </Routes>
   )
 }

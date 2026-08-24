@@ -33,12 +33,10 @@ const ArtworkDetail = () => {
 
   const { slug } = useParams();
   const { data: artworkData, isLoading } = useGetArtworkBySlug(slug || "");
-    console.log("artworkData -> ", artworkData);
     if (isLoading) {
         return <Loader />;
     }
     const artwork = mapFeaturedArtwork(artworkData);
-    console.log("artwork details -> ", artwork);
   
     const images =
     artwork.images?.length > 0
