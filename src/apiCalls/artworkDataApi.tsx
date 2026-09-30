@@ -14,6 +14,6 @@ export const getFeaturedArtwork = async () => {
 
 export const getArtworkBySlug = async (slug: string) => {
     const res = await axios.get(`${import.meta.env.VITE_API_URL}/artworkslug/${slug}`);
-    console.log("getArtworkBySlug data -> ",res.data.data);
+    // console.log("getArtworkBySlug data -> ",res.data.data);
     return res.data.data;
 }

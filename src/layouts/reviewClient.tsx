@@ -6,21 +6,24 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Avatar from "@mui/material/Avatar";
 import Rating from "@mui/material/Rating";
-
-import topReview from "../data/topReview";
 import { useTheme as useAppTheme } from "../ThemeContext";
+import { useGetReviews } from "../hooks/useReview";
 
 function ClientReviews() {
 
   const sliderRef = useRef<HTMLDivElement>(null);
   const { theme } = useAppTheme();
   const isDark = theme === "dark";
+  const { data: reviewsData, isLoading, isError } = useGetReviews();
+  const reviews = (Array.isArray(reviewsData) ? reviewsData : []).filter(
+    (review: any) => review.isApproved === true,
+  );
 
   useEffect(() => {
 
     const slider = sliderRef.current;
 
-    if (!slider) return;
+    if (!slider || reviews.length < 2) return;
 
     const cardWidth =
       window.innerWidth < 600 ? 280 : 420;
@@ -50,7 +53,7 @@ function ClientReviews() {
 
     return () => clearInterval(autoSlide);
 
-  }, []);
+  }, [reviews.length]);
 
   return (
     <Box
@@ -181,10 +184,22 @@ function ClientReviews() {
         }}
       >
 
-        {[...topReview, ...topReview].map((review, index) => (
+        {isLoading ? (
+          <Typography sx={{ px: 2, color: isDark ? "#9ca3af" : "#6b7280" }}>
+            Loading client reviews...
+          </Typography>
+        ) : isError ? (
+          <Typography sx={{ px: 2, color: isDark ? "#9ca3af" : "#6b7280" }}>
+            Client reviews are temporarily unavailable.
+          </Typography>
+        ) : reviews.length === 0 ? (
+          <Typography sx={{ px: 2, color: isDark ? "#9ca3af" : "#6b7280" }}>
+            No approved client reviews yet.
+          </Typography>
+        ) : reviews.map((review: any, index: number) => (
 
           <Card
-            key={index}
+            key={review._id || index}
 
             sx={{
               minWidth: {
@@ -237,7 +252,7 @@ function ClientReviews() {
 
               {/* Rating */}
               <Rating
-                value={review.rating}
+                value={Number(review.rating) || 0}
                 readOnly
                 sx={{
                   mb: 3,
@@ -299,6 +314,8 @@ function ClientReviews() {
               >
 
                 <Avatar
+                  src={review.reviewerImage || undefined}
+                  alt={review.reviewerName || "Client"}
                   sx={{
                     width: {
                       xs: 48,
@@ -320,7 +337,7 @@ function ClientReviews() {
                     },
                   }}
                 >
-                  {review.name.charAt(0)}
+                  {review.reviewerName?.trim()?.charAt(0)?.toUpperCase() || "C"}
                 </Avatar>
 
                 <Box>
@@ -335,10 +352,10 @@ function ClientReviews() {
                       },
                     }}
                   >
-                    {review.name}
+                    {review.reviewerName || "Client"}
                   </Typography>
 
-                  <Typography
+                  {/* <Typography
                     sx={{
                       color: "#f97316",
 
@@ -351,7 +368,7 @@ function ClientReviews() {
                     }}
                   >
                     {review.artType} Client
-                  </Typography>
+                  </Typography> */}
 
                 </Box>
 

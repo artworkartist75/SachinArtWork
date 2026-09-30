@@ -4,14 +4,7 @@ import {
   Chip,
   Divider,
   Stack,
-  Rating,
-  TextField,
-  Button,
-  Paper,
 } from "@mui/material";
-
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-// import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Zoom } from "swiper/modules";
@@ -25,7 +18,7 @@ import { useGetArtworkBySlug } from "../hooks/useArtwork";
 import Loader from "../layouts/Loader";
 import { mapFeaturedArtwork } from "../types/featured.data";
 import { useTheme as useAppTheme } from "../ThemeContext";
-import { yellow } from "@mui/material/colors";
+import Review from "../components/review";
 
 const ArtworkDetail = () => {
   const { theme } = useAppTheme();
@@ -47,223 +40,77 @@ const ArtworkDetail = () => {
     <Box
       sx={{
         width: "100%",
-        maxWidth: "1100px",
+        maxWidth: "1280px",
         mx: "auto",
-        px: { xs: 2, sm: 3, md: 4 },
-        py: { xs: 2, md: 5 },
-        pt: { xs: 10, md: 12 },
-        backgroundColor: isDark ? "#000" : "#fff",
+        px: { xs: 2, sm: 3, md: 5 },
+        py: { xs: 10, md: 14 },
+        backgroundColor: isDark ? "#090909" : "#faf8f5",
         color: isDark ? "#fff" : "#111",
         minHeight: "100vh",
       }}
     >
-      {/* IMAGE SLIDER */}
-      <Box
-        sx={{
-          width: "100%",
-          borderRadius: 3,
-          overflow: "hidden",
-          bgcolor: isDark ? "#111" : "#f5f5f5",
-        }}
-      >
-        <Swiper
-          modules={[Pagination, Zoom]}
-          navigation={images.length > 1}
-          pagination={{ clickable: true }}
-          zoom
-          loop={images.length > 1}
-          slidesPerView={1}
-        >
-          {images.map((img: any, index: number) => (
-            <SwiperSlide key={img._id || index}>
-              <Box className="swiper-zoom-container">
-                <Box
-                  component="img"
-                  src={img.url}
-                  alt={`${artwork.title} ${index + 1}`}
-                  sx={{
-                    width: "100%",
-                    height: {
-                      xs: "350px",
-                      sm: "450px",
-                      md: "600px",
-                    },
-                    objectFit: "contain",
-                  }}
-                />
-              </Box>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </Box>
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.15fr) minmax(360px, .85fr)" }, gap: { xs: 3, md: 6 }, alignItems: "center" }}>
+        <Box sx={{ p: { xs: 1, sm: 1.5 }, borderRadius: { xs: 4, md: 6 }, overflow: "hidden", bgcolor: isDark ? "#141414" : "#fff", border: "1px solid", borderColor: isDark ? "#262626" : "#eee7df", boxShadow: isDark ? "0 24px 70px rgba(0,0,0,.35)" : "0 24px 70px rgba(55,38,21,.10)" }}>
+          <Swiper
+            modules={[Pagination, Zoom]}
+            navigation={images.length > 1}
+            pagination={{ clickable: true }}
+            zoom
+            loop={images.length > 1}
+            slidesPerView={1}
+          >
+            {images.map((img: any, index: number) => (
+              <SwiperSlide key={img._id || index}>
+                <Box className="swiper-zoom-container" sx={{ borderRadius: 4, overflow: "hidden", bgcolor: isDark ? "#0b0b0b" : "#f3f0eb" }}>
+                  <Box
+                    component="img"
+                    src={img.url}
+                    alt={`${artwork.title} ${index + 1}`}
+                    sx={{ width: "100%", height: { xs: "390px", sm: "520px", md: "620px" }, objectFit: "contain", transition: "transform .5s ease", "&:hover": { transform: "scale(1.025)" } }}
+                  />
+                </Box>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </Box>
 
-      {/* TITLE + CATEGORY */}
-      <Box sx={{ mt: 3 }}>
-        <Typography
-          variant="h4"
-          sx={{
-            fontWeight: 700,
-            fontSize: {
-              xs: "1.7rem",
-              sm: "2rem",
-              md: "2.4rem",
-            },
-            color: isDark ? "#fff" : "#111",
-          }}
-        >
-          {artwork.title}
-        </Typography>
+        <Box sx={{ py: { xs: 1, md: 2 } }}>
+          <Typography sx={{ color: "#f97316", fontSize: 12, fontWeight: 800, letterSpacing: 2.5, textTransform: "uppercase" }}>
+            Original artwork
+          </Typography>
+          <Typography variant="h1" sx={{ mt: 1.5, fontSize: { xs: "2.4rem", sm: "3rem", md: "3.7rem" }, lineHeight: 1.08, fontWeight: 850, letterSpacing: "-.04em", color: isDark ? "#fff" : "#171717" }}>
+            {artwork.title}
+          </Typography>
+          <Stack direction="row" sx={{ mt: 2.5, display: "flex", gap: 1, flexWrap: "wrap" }}>
+            <Chip label={artwork.category} sx={{ fontWeight: 700, bgcolor: "rgba(249,115,22,.12)", color: isDark ? "#ffad72" : "#c2410c", borderRadius: 2 }} />
+            {artwork.tags?.map((tag: string) => (
+              <Chip key={tag} label={tag} variant="outlined" sx={{ borderColor: isDark ? "#393939" : "#ded6cd", color: isDark ? "#ddd" : "#555", borderRadius: 2 }} />
+            ))}
+          </Stack>
 
-        <Stack
-          direction="row"
-          spacing={1}
-          sx={{ 
-            flexWrap:"wrap",
-            mt: 1, color: isDark ? "#fff" : "#111"
-          }}
-        >
-          <Chip 
-            label={artwork.category} 
-            sx={{
-                color: isDark ? "#fff" : "#111",
-                borderColor: isDark ? "#fff" : "#111",
-            }} 
-          />
-          {artwork.tags?.map((tag: string) => (
-            <Chip
-              key={tag}
-              label={tag}
-              variant="outlined"
-              sx={{
-                color: isDark ? "#fff" : "#111",
-                borderColor: isDark ? "#fff" : "#111",
-              }}
-            />
-          ))}
-        </Stack>
-      </Box>
-
-      {/* DESCRIPTION */}
-      <Box sx={{ mt: 3 }}>
-        <Typography variant="h6" sx={{ fontWeight: 600, color: isDark ? "#fff" : "#111" }}>
-          About this artwork
-        </Typography>
-
-        <Typography
-          sx={{
-            mt: 1,
-            color: isDark ? "#d1d5db" : "text.secondary",
-            whiteSpace: "pre-line",
-            lineHeight: 1.8,
-          }}
-        >
-          {artwork.description}
-        </Typography>
-      </Box>
-
-      <Divider sx={{ my: 3 }} />
-
-      {/* ARTWORK DETAILS */}
-      <Box>
-        <Typography 
-            variant="h6" 
-            sx={{ fontWeight: 600, mb: 2, color: isDark ? "#fff" : "#111" }}
-        
-        >
-          Artwork Details
-        </Typography>
-
-        <Stack spacing={1.5}>
-          <DetailRow
-            label="Category"
-            value={artwork.category}
-          />
-
-          <DetailRow
-            label="Medium"
-            value={artwork.medium || "Not specified"}
-          />
-
-          <DetailRow
-            label="Year"
-            value={artwork.yearCreated}
-          />
-
-          <DetailRow
-            label="Status"
-            value={artwork.status}
-          />
-
-          {artwork.isForSale && (
-            <DetailRow
-              label="Price"
-              value={`₹${artwork.price}`}
-            />
-          )}
-        </Stack>
-      </Box>
-
-      <Divider sx={{ my: 3 }} />
-
-      {/* LIKE + VIEWS */}
-      <Stack
-        direction="row"
-        sx={{ spacing: 3, alignItems:"center", color: isDark ? "#fff" : "#111" }}
-      >
-        <Stack direction="row"   sx={{ spacing: 1, alignItems:"center", color: isDark ? "#fff" : "#111" }}>
-          <FavoriteBorderIcon />
-          <Typography sx={{ color: isDark ? "#fff" : "#111" }}>{artwork.likes || 0} Likes</Typography>
-        </Stack>
-
-        {/* <Stack direction="row" sx={{ spacing: 1, alignItems:"center" }}>
-          <VisibilityOutlinedIcon />
-          <Typography>{artwork.views || 0} Views</Typography>
-        </Stack> */}
-      </Stack>
-
-      <Divider sx={{ my: 3 }} />
-
-      {/* REVIEWS */}
-      <Box>
-        <Typography variant="h6" sx={{ fontWeight: 600, color: isDark ? "#fff" : "#111" }}>
-          Reviews
-        </Typography>
-
-        <Paper
-          elevation={0}
-          sx={{
-            mt: 2,
-            p: { xs: 2, sm: 3 },
-            border: "1px solid",
-            borderColor: isDark ? "#333" : "divider",
-            borderRadius: 2,
-          }}
-        >
-          <Typography sx={{ fontWeight: 600}}>
-            Write a review
+          <Typography sx={{ mt: 3, color: isDark ? "#c4c4c4" : "#666", whiteSpace: "pre-line", lineHeight: 1.9, fontSize: { xs: ".98rem", md: "1.05rem" } }}>
+            {artwork.description || "A unique artwork, thoughtfully created with care and attention to detail."}
           </Typography>
 
-          <Rating sx={{ mt: 1, color:yellow }} />
-
-          <TextField
-            fullWidth
-            multiline
-            minRows={4}
-            placeholder="Share your thoughts about this artwork..."
-            sx={{ 
-                mt: 2, 
-                backgroundColor: "#fff",
-            }}
-          />
-
-          <Button
-            variant="contained"
-            sx={{ mt: 2 }}
-          >
-            Submit Review
-          </Button>
-        </Paper>
+          <Box sx={{ mt: 3.5, p: { xs: 2, sm: 2.5 }, borderRadius: 4, bgcolor: isDark ? "#121212" : "#fff", border: "1px solid", borderColor: isDark ? "#292929" : "#eee7df" }}>
+            <Typography sx={{ mb: 1, fontWeight: 800, color: isDark ? "#fff" : "#222" }}>Artwork details</Typography>
+            <Stack spacing={0}>
+              <DetailRow label="Medium" value={artwork.medium || "Not specified"} />
+              <DetailRow label="Year" value={artwork.yearCreated || "—"} />
+              <DetailRow label="Availability" value={artwork.status || "Available"} />
+              {artwork.isForSale && <DetailRow label="Price" value={`₹${artwork.price}`} />}
+            </Stack>
+            {/* <Divider sx={{ my: 1.5, borderColor: isDark ? "#292929" : "#eee7df" }} />
+            <Stack direction="row" sx={{ alignItems: "center", gap: 1 }}>
+              <FavoriteBorderIcon sx={{ color: "#f97316" }} />
+              <Typography sx={{ fontWeight: 700 }}>{artwork.likes || 0} likes</Typography>
+            </Stack> */}
+          </Box>
+        </Box>
       </Box>
+
+      <Divider sx={{ my: { xs: 6, md: 9 }, borderColor: isDark ? "#262626" : "#e8e1d8" }} />
+      <Review />
     </Box>
   );
 };
