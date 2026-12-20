@@ -12,6 +12,7 @@ import {
 
 import socialMedia from "../data/socialMedia";
 import { useTheme as useAppTheme } from "../ThemeContext";
+import { getSafeUrl } from "../auth/prevent";
 
 function CollaborationContact() {
   const { theme } = useAppTheme();
@@ -140,7 +141,7 @@ function CollaborationContact() {
 
           <Card
             component="a"
-            href={`mailto:${socialMedia.Email}`}
+            href={getSafeUrl(`mailto:${socialMedia.Email}`)}
 
             sx={{
               textDecoration: "none",
@@ -219,7 +220,7 @@ function CollaborationContact() {
 
           <Card
             component="a"
-            href={socialMedia.whatsapplink}
+            href={getSafeUrl(socialMedia.whatsapplink)}
             target="_blank"
 
             sx={{
@@ -297,7 +298,7 @@ function CollaborationContact() {
 
           <Card
             component="a"
-            href={socialMedia.instalink}
+            href={getSafeUrl(socialMedia.instalink)}
             target="_blank"
 
             sx={{
@@ -377,7 +378,7 @@ function CollaborationContact() {
 
           <Card
             component="a"
-            href={socialMedia.linkedinlink}
+            href={getSafeUrl(socialMedia.linkedinlink)}
             target="_blank"
 
             sx={{

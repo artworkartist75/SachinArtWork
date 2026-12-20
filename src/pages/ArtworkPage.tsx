@@ -19,6 +19,7 @@ import Loader from "../layouts/Loader";
 import { mapFeaturedArtwork } from "../types/featured.data";
 import { useTheme as useAppTheme } from "../ThemeContext";
 import Review from "../components/review";
+import { getSafeImageUrl } from "../auth/prevent";
 
 const ArtworkDetail = () => {
   const { theme } = useAppTheme();
@@ -64,7 +65,7 @@ const ArtworkDetail = () => {
                 <Box className="swiper-zoom-container" sx={{ borderRadius: 4, overflow: "hidden", bgcolor: isDark ? "#0b0b0b" : "#f3f0eb" }}>
                   <Box
                     component="img"
-                    src={img.url}
+                    src={getSafeImageUrl(img.url) || undefined}
                     alt={`${artwork.title} ${index + 1}`}
                     sx={{ width: "100%", height: { xs: "390px", sm: "520px", md: "620px" }, objectFit: "contain", transition: "transform .5s ease", "&:hover": { transform: "scale(1.025)" } }}
                   />

@@ -8,19 +8,17 @@ import { useTheme as useAppTheme } from "../ThemeContext";
 
 function ArtServices() {
 
-  const icons = ["✏️", "🎨", "🖥️", "💡"];
+  const icons = ["✏️", "🎨", "🖥️", "✦"];
   const { theme } = useAppTheme();
   const isDark = theme === "dark";
 
   return (
     <Box
       sx={{
-        pt: {
-          xs: 8,
-          md: 14,
-        },
-
-        backgroundColor: isDark ? "#000" : "#f8fafc",
+        py: { xs: 9, md: 14 },
+        background: isDark
+          ? "linear-gradient(180deg, #0e0e0e 0%, #080808 100%)"
+          : "linear-gradient(180deg, #f4f1ec 0%, #faf8f5 100%)",
         color: isDark ? "#fff" : "#111827",
       }}
     >
@@ -28,69 +26,47 @@ function ArtServices() {
       {/* Heading */}
       <Box
         sx={{
-          textAlign: "center",
-
-          mb: {
-            xs: 6,
-            md: 10,
-          },
-
-          px: 2,
+          maxWidth: 1280,
+          mx: "auto",
+          mb: { xs: 5, md: 7 },
+          px: { xs: 2.5, md: 6 },
         }}
       >
-
+        <Typography sx={{ color: "#f97316", fontSize: "0.75rem", fontWeight: 800, letterSpacing: "0.22em", textTransform: "uppercase" }}>
+          What I can create for you
+        </Typography>
         <Typography
           sx={{
-            fontWeight: "bold",
-
-            fontSize: {
-              xs: "2rem",
-              sm: "2.5rem",
-              md: "4rem",
-            },
+            mt: 1.5,
+            fontWeight: 800,
+            letterSpacing: "-0.04em",
+            fontSize: { xs: "2.25rem", sm: "3rem", md: "4rem" },
+            lineHeight: 1.05,
           }}
         >
-          Art Services
+          Art services<span style={{ color: "#f97316" }}>.</span>
         </Typography>
-
-        {/* Line */}
-        <Box
-          sx={{
-            width: "80px",
-            height: "4px",
-
-            backgroundColor: "#f97316",
-
-            mx: "auto",
-            mt: 3,
-
-            borderRadius: "20px",
-          }}
-        />
-
+        <Typography sx={{ color: isDark ? "#a3a3a3" : "#6b7280", maxWidth: 620, mt: 2, lineHeight: 1.8, fontSize: { xs: "0.9rem", md: "1rem" } }}>
+          Thoughtful, made-to-order artwork for your space, your story, or your next big idea.
+        </Typography>
       </Box>
 
       {/* Service Grid */}
       <Grid
         container
         
-        spacing={{
-          xs: 2,
-          md: 4,
-        }}
+        spacing={{ xs: 2, md: 3 }}
         sx={{
-            px: {
-            xs: 2,
-            sm: 3,
-            md: 6,
-          },
+          maxWidth: 1280,
+          mx: "auto",
+          px: { xs: 2.5, md: 6 },
         }}
       >
 
         {ArtService.map((service, index) => (
 
           <Grid
-            key={index}
+            key={service.title}
 
             size={{
               xs: 6,
@@ -101,11 +77,8 @@ function ArtServices() {
 
             <Card
               sx={{
-                background: isDark
-                  ? "linear-gradient(145deg, #111, #1a1a1a)"
-                  : "linear-gradient(145deg, #fff, #f3f4f6)",
-
-                border: isDark ? "1px solid #262626" : "1px solid #e5e7eb",
+                background: isDark ? "#111" : "#fff",
+                border: isDark ? "1px solid #ffffff14" : "1px solid #e7e5e4",
 
                 borderRadius: {
                   xs: "20px",
@@ -116,11 +89,13 @@ function ArtServices() {
 
                 height: "100%",
 
-                transition: "0.4s",
+                boxShadow: isDark ? "0 12px 40px #0003" : "0 12px 40px #2925240a",
+                transition: "transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease",
 
                 "&:hover": {
                   borderColor: isDark ? "#f97316" : "#fb923c",
-                  transform: "translateY(-8px)",
+                  transform: "translateY(-6px)",
+                  boxShadow: isDark ? "0 24px 60px #0008" : "0 24px 50px #29252418",
                 },
               }}
             >
@@ -148,9 +123,9 @@ function ArtServices() {
                       md: 60,
                     },
 
-                    borderRadius: "50%",
-
-                    backgroundColor: "#f97316",
+                    borderRadius: "18px",
+                    backgroundColor: isDark ? "rgba(249,115,22,0.14)" : "rgba(249,115,22,0.1)",
+                    color: "#f97316",
 
                     display: "flex",
                     alignItems: "center",

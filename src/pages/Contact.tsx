@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Card from "@mui/material/Card";
+import { getSafeUrl } from "../auth/prevent";
 
 import {
   FaWhatsapp,
@@ -272,7 +273,7 @@ function Contact() {
 
                   <Typography
                     component="a"
-                    href={`mailto:${socialMedia.Email}`}
+                    href={getSafeUrl(`mailto:${socialMedia.Email}`)}
 
                     sx={{
                       color: isDark ? "#fff" : "#111827",
@@ -353,7 +354,7 @@ function Contact() {
 
                   <Typography
                     component="a"
-                    href={`tel:+${socialMedia.mobileNumber}`}
+                    href={getSafeUrl(`tel:+${socialMedia.mobileNumber}`)}
 
                     sx={{
                       color: isDark ? "#fff" : "#111827",
@@ -431,7 +432,7 @@ function Contact() {
 
                   <Typography
                     component="a"
-                    href={socialMedia.whatsapplink}
+                    href={getSafeUrl(socialMedia.whatsapplink)}
                     target="_blank"
 
                     sx={{
@@ -528,7 +529,7 @@ function Contact() {
 
                     <Card
                       component="a"
-                      href={social.link}
+                      href={getSafeUrl(social.link)}
                       target="_blank"
 
                       sx={{

@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { getSafeUrl } from "../auth/prevent";
 
 interface SEOProps {
   title: string;
@@ -13,8 +14,8 @@ const SEO = ({
   title,
   description,
   keywords = "",
-  image = "https://res.cloudinary.com/dppkip6ik/image/upload/v1784487284/ArtistImages/zef7njsrsggz5afz0zuf.jpg", // Change to your logo/banner
-  url = "https://sachinartwork.vercel.app",
+  image = getSafeUrl(import.meta.env.VITE_LOGO), // Change to your logo/banner
+  url = getSafeUrl(import.meta.env.VITE_APP_BASE_URL), // Change to your website URL
   jsonLd,
 }: SEOProps) => {
   return (
@@ -76,7 +77,7 @@ const SEO = ({
 
       <meta name="robots" content="index,follow" />
 
-      <link rel="canonical" href={url} />
+      <link rel="canonical" href={getSafeUrl(url)} />
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />
@@ -84,7 +85,7 @@ const SEO = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
-      <meta property="og:url" content={url} />
+      <meta property="og:url" content={getSafeUrl(url)} />
       <meta property="og:locale" content="en_IN" />
 
       {/* Twitter */}

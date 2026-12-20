@@ -16,6 +16,7 @@ import { useTheme as useAppTheme } from "../ThemeContext";
 import { useGetArtist } from "../hooks/useArtist";
 import { useGetArtworkBySlug } from "../hooks/useArtwork";
 import { useGetReviews, usePostReview } from "../hooks/useReview";
+import { getSafeImageUrl } from "../auth/prevent";
 
 
 function Review() {
@@ -104,7 +105,7 @@ function Review() {
                     ) : reviews.length ? reviews.map((item: any) => (
                         <Paper key={item._id} elevation={0} sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: 4, bgcolor: isDark ? "#111" : "#fff", border: "1px solid", borderColor: isDark ? "#272727" : "#eee7df" }}>
                             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                                <Avatar src={item.reviewerImage || undefined} alt={item.reviewerName} sx={{ width: 46, height: 46, bgcolor: "#f97316", fontWeight: 700 }}>
+                                <Avatar src={getSafeImageUrl(item.reviewerImage) || undefined} alt={item.reviewerName} sx={{ width: 46, height: 46, bgcolor: "#f97316", fontWeight: 700 }}>
                                     {item.reviewerName?.trim()?.charAt(0)?.toUpperCase() || "A"}
                                 </Avatar>
                                 <Box sx={{ flex: 1, minWidth: 0 }}>

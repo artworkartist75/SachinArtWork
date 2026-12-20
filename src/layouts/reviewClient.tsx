@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -6,8 +6,20 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Avatar from "@mui/material/Avatar";
 import Rating from "@mui/material/Rating";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTheme as useAppTheme } from "../ThemeContext";
 import { useGetReviews } from "../hooks/useReview";
+import { getSafeImageUrl } from "../auth/prevent";
+
+
+type ClientReview = {
+  _id?: string;
+  isApproved?: boolean;
+  rating?: number | string;
+  review?: string;
+  reviewerImage?: string;
+  reviewerName?: string;
+};
 
 function ClientReviews() {
 
@@ -15,55 +27,15 @@ function ClientReviews() {
   const { theme } = useAppTheme();
   const isDark = theme === "dark";
   const { data: reviewsData, isLoading, isError } = useGetReviews();
-  const reviews = (Array.isArray(reviewsData) ? reviewsData : []).filter(
-    (review: any) => review.isApproved === true,
+  const reviews: ClientReview[] = (Array.isArray(reviewsData) ? reviewsData : []).filter(
+    (review: ClientReview) => review.isApproved === true,
   );
-
-  useEffect(() => {
-
-    const slider = sliderRef.current;
-
-    if (!slider || reviews.length < 2) return;
-
-    const cardWidth =
-      window.innerWidth < 600 ? 280 : 420;
-
-    let scrollAmount = 0;
-
-    const autoSlide = setInterval(() => {
-
-      if (slider) {
-
-        scrollAmount += cardWidth;
-
-        if (
-          scrollAmount >=
-          slider.scrollWidth - slider.clientWidth
-        ) {
-          scrollAmount = 0;
-        }
-
-        slider.scrollTo({
-          left: scrollAmount,
-          behavior: "smooth",
-        });
-      }
-
-    }, 3000);
-
-    return () => clearInterval(autoSlide);
-
-  }, [reviews.length]);
 
   return (
     <Box
       sx={{
-        pt: {
-          xs: 8,
-          md: 12,
-        },
-
-        backgroundColor: isDark ? "#000" : "#f8fafc",
+        py: { xs: 9, md: 13 },
+        background: isDark ? "#080808" : "#faf8f5",
         color: isDark ? "#fff" : "#111827",
         overflow: "hidden",
       }}
@@ -72,87 +44,41 @@ function ClientReviews() {
       {/* Heading */}
       <Box
         sx={{
-          textAlign: "center",
-          mb: {
-            xs: 6,
-            md: 8,
-          },
-
-          px: 2,
+          maxWidth: 1280,
+          mx: "auto",
+          mb: { xs: 5, md: 7 },
+          px: { xs: 2.5, md: 6 },
         }}
       >
-
-        <Typography
-          sx={{
-            textTransform: "uppercase",
-            letterSpacing: "4px",
-            color: "#f97316",
-
-            fontSize: {
-              xs: "0.7rem",
-              md: "0.8rem",
-            },
-
-            mb: 2,
-          }}
-        >
-          Testimonials
-        </Typography>
-
-        <Typography
-          sx={{
-            fontWeight: "bold",
-
-            fontSize: {
-              xs: "2rem",
-              sm: "2.5rem",
-              md: "3.5rem",
-            },
-          }}
-        >
-          Client Reviews
-        </Typography>
-
-        <Typography
-          sx={{
-            color: isDark ? "#9ca3af" : "#6b7280",
-
-            maxWidth: "700px",
-
-            mx: "auto",
-            mt: 3,
-
-            lineHeight: 1.8,
-
-            fontSize: {
-              xs: "0.9rem",
-              md: "1rem",
-            },
-
-            px: {
-              xs: 1,
-              sm: 0,
-            },
-          }}
-        >
-          Feedback and experiences shared by clients who trusted
-          my creativity and artwork.
-        </Typography>
-
-        {/* Line */}
-        <Box
-          sx={{
-            width: "80px",
-            height: "4px",
-
-            backgroundColor: "#f97316",
-
-            mx: "auto",
-            mt: 4,
-
-            borderRadius: "20px",
-          }}
-        />
+        <Box sx={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 3 }}>
+          <Box>
+            <Typography sx={{ color: "#f97316", fontSize: "0.75rem", fontWeight: 800, letterSpacing: "0.22em", textTransform: "uppercase" }}>
+              Kind words
+            </Typography>
+            <Typography component="h2" sx={{ mt: 1.5, fontWeight: 800, letterSpacing: "-0.04em", fontSize: { xs: "2.25rem", sm: "3rem", md: "4rem" }, lineHeight: 1.05 }}>
+              Client stories<span style={{ color: "#f97316" }}>.</span>
+            </Typography>
+            <Typography sx={{ color: isDark ? "#a3a3a3" : "#6b7280", maxWidth: 620, mt: 2, lineHeight: 1.8, fontSize: { xs: "0.9rem", md: "1rem" } }}>
+              Notes from people who trusted me to make something personal.
+            </Typography>
+          </Box>
+          <Box sx={{ display: { xs: "none", sm: "flex" }, gap: 1 }}>
+            {[
+              { direction: -1, label: "Scroll to previous review", Icon: ChevronLeft },
+              { direction: 1, label: "Scroll to next review", Icon: ChevronRight },
+            ].map(({ direction, label, Icon }) => (
+              <button
+                key={direction}
+                type="button"
+                aria-label={label}
+                onClick={() => sliderRef.current?.scrollBy({ left: direction * 420, behavior: "smooth" })}
+                className={`flex h-12 w-12 items-center justify-center rounded-full border transition hover:border-orange-500 hover:bg-orange-500 hover:text-white ${isDark ? "border-white/15 text-white" : "border-gray-300 text-gray-800"}`}
+              >
+                <Icon size={20} />
+              </button>
+            ))}
+          </Box>
+        </Box>
       </Box>
 
       {/* Slider */}
@@ -160,21 +86,15 @@ function ClientReviews() {
         ref={sliderRef}
         sx={{
           display: "flex",
-
-          gap: {
-            xs: 2,
-            md: 3,
-          },
+          maxWidth: 1400,
+          mx: "auto",
+          gap: { xs: 2, md: 3 },
           overflowX: "auto",
           scrollBehavior: "smooth",
-          
-          px: {
-            xs: 2,
-            sm: 3,
-            md: 6,
-          },
-
+          px: { xs: 2.5, md: 6 },
+          pb: 2,
           scrollSnapType: "x mandatory",
+          overscrollBehaviorX: "contain",
 
           "&::-webkit-scrollbar": {
             display: "none",
@@ -196,7 +116,7 @@ function ClientReviews() {
           <Typography sx={{ px: 2, color: isDark ? "#9ca3af" : "#6b7280" }}>
             No approved client reviews yet.
           </Typography>
-        ) : reviews.map((review: any, index: number) => (
+        ) : reviews.map((review, index) => (
 
           <Card
             key={review._id || index}
@@ -216,11 +136,9 @@ function ClientReviews() {
 
               scrollSnapAlign: "start",
 
-              background: isDark
-                ? "linear-gradient(145deg, #111, #1a1a1a)"
-                : "linear-gradient(145deg, #fff, #f3f4f6)",
+              background: isDark ? "#111" : "#fff",
 
-              border: isDark ? "1px solid #262626" : "1px solid #e5e7eb",
+              border: isDark ? "1px solid #ffffff14" : "1px solid #e7e5e4",
 
               borderRadius: {
                 xs: "20px",
@@ -231,11 +149,13 @@ function ClientReviews() {
 
               flexShrink: 0,
 
-              transition: "0.4s",
+              boxShadow: isDark ? "0 12px 40px #0003" : "0 12px 40px #2925240a",
+              transition: "transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease",
 
               "&:hover": {
                 borderColor: isDark ? "#f97316" : "#fb923c",
-                transform: "translateY(-8px)",
+                transform: "translateY(-6px)",
+                boxShadow: isDark ? "0 24px 60px #0008" : "0 24px 50px #29252418",
               },
             }}
           >
@@ -314,7 +234,7 @@ function ClientReviews() {
               >
 
                 <Avatar
-                  src={review.reviewerImage || undefined}
+                  src={getSafeImageUrl(review.reviewerImage) || undefined}
                   alt={review.reviewerName || "Client"}
                   sx={{
                     width: {
