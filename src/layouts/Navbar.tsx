@@ -90,7 +90,7 @@ function Navbar() {
             }`
           }
         >
-          Work
+          Gallery
         </NavLink>
 
         <NavLink
