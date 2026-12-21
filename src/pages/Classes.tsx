@@ -33,6 +33,7 @@ const classOptions = [
 ] as const;
 
 const INITIAL_VISIBLE_ITEMS = 10;
+const ARE_CLASSES_OPEN_FOR_ENROLLMENT = false;
 
 type ClassType = (typeof classOptions)[number]["classType"];
 
@@ -89,6 +90,8 @@ export default function Classes() {
 
   const handleQuickFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!ARE_CLASSES_OPEN_FOR_ENROLLMENT) return;
+
     navigate("/portrait-art-classes", {
       state: {
         classType: quickForm.classType,
@@ -125,10 +128,13 @@ export default function Classes() {
             </p>
             <button
               type="button"
+              disabled={!ARE_CLASSES_OPEN_FOR_ENROLLMENT}
               onClick={() => navigate("/portrait-art-classes")}
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3.5 font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-600"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3.5 font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
             >
-              Explore enrollment
+              {ARE_CLASSES_OPEN_FOR_ENROLLMENT
+                ? "Explore enrollment"
+                : "Classes coming soon"}
               <ArrowRight size={18} />
             </button>
           </div>
@@ -172,8 +178,9 @@ export default function Classes() {
               Find a class that fits
             </h2>
             <p className={`mt-3 leading-7 ${mutedTextClass}`}>
-              Both options cover portrait drawing. Select your preferred class
-              during enrollment.
+              {ARE_CLASSES_OPEN_FOR_ENROLLMENT
+                ? "Both options cover portrait drawing. Select your preferred class during enrollment."
+                : "Classes are coming soon. Browse the available schedules and check back when enrollment opens."}
             </p>
           </div>
 
@@ -215,20 +222,25 @@ export default function Classes() {
                 </div>
                 <button
                   type="button"
+                  disabled={!ARE_CLASSES_OPEN_FOR_ENROLLMENT}
                   onClick={() =>
                     navigate("/portrait-art-classes", {
                       state: { classType: option.classType },
                     })
                   }
                   className={`mt-6 flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 font-semibold transition ${
-                    index === 0
+                    !ARE_CLASSES_OPEN_FOR_ENROLLMENT
+                      ? "cursor-not-allowed border-gray-400/40 opacity-50"
+                      : index === 0
                       ? isDark
                         ? "border-white/15 hover:border-orange-500 hover:bg-orange-500/10"
                         : "border-gray-300 hover:border-orange-500 hover:bg-orange-50"
                       : "border-orange-500 bg-orange-500 text-white hover:bg-orange-600"
                   }`}
                 >
-                  Enroll in this class
+                  {ARE_CLASSES_OPEN_FOR_ENROLLMENT
+                    ? "Enroll in this class"
+                    : "Enrollment opening soon"}
                   <ArrowRight size={17} />
                 </button>
               </article>
@@ -283,6 +295,7 @@ export default function Classes() {
                 Full name
                 <input
                   required
+                  disabled={!ARE_CLASSES_OPEN_FOR_ENROLLMENT}
                   autoComplete="name"
                   name="name"
                   value={quickForm.name ?? user?.name ?? ""}
@@ -295,6 +308,7 @@ export default function Classes() {
                 Email address
                 <input
                   required
+                  disabled={!ARE_CLASSES_OPEN_FOR_ENROLLMENT}
                   type="email"
                   autoComplete="email"
                   name="email"
@@ -308,6 +322,7 @@ export default function Classes() {
                 WhatsApp number
                 <input
                   required
+                  disabled={!ARE_CLASSES_OPEN_FOR_ENROLLMENT}
                   type="tel"
                   autoComplete="tel"
                   name="whatsappNumber"
@@ -321,6 +336,7 @@ export default function Classes() {
                 Choose a class
                 <select
                   required
+                  disabled={!ARE_CLASSES_OPEN_FOR_ENROLLMENT}
                   name="classType"
                   value={quickForm.classType}
                   onChange={handleQuickFormChange}
@@ -343,9 +359,12 @@ export default function Classes() {
             </div>
             <button
               type="submit"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3.5 font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-600"
+              disabled={!ARE_CLASSES_OPEN_FOR_ENROLLMENT}
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3.5 font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
             >
-              Continue to full enrollment
+              {ARE_CLASSES_OPEN_FOR_ENROLLMENT
+                ? "Continue to full enrollment"
+                : "Classes coming soon"}
               <ArrowRight size={18} />
             </button>
           </form>
